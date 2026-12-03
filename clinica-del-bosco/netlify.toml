@@ -7,6 +7,12 @@
   command = "npm run build"
   publish = "dist"
 
+[functions]
+  # La funzione submission-created riceve le richieste dei moduli e compone
+  # l'email per la reception (vedi email-notifiche/README.md).
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
 [build.environment]
   NODE_VERSION = "22"
   NPM_FLAGS = "--no-audit --no-fund"
