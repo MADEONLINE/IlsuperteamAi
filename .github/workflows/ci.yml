@@ -35,7 +35,11 @@ defaults:
 jobs:
   qualita:
     name: Check, lint, build, budget, test, Lighthouse
-    runs-on: ubuntu-latest
+    # Versione fissata, non "latest": GitHub ha spostato ubuntu-latest a 26.04 e
+    # Playwright 1.56 non la supporta ancora, quindi l'installazione dei browser
+    # falliva su ogni push senza che nulla fosse cambiato nel progetto. Si torna a
+    # ubuntu-latest quando Playwright dichiarerà il supporto.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -82,7 +86,7 @@ jobs:
   anteprima-netlify:
     name: Deploy anteprima su Netlify (riserva)
     if: github.event_name == 'workflow_dispatch' && inputs.deploy
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
       NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
@@ -117,7 +121,7 @@ jobs:
   sonda-anteprima:
     name: Sonda le pagine dell'anteprima pubblicata
     if: github.event_name == 'workflow_dispatch' && inputs.base_url != ''
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: .
@@ -177,7 +181,7 @@ jobs:
   benchmark-layout:
     name: Benchmark layout dei siti di riferimento
     if: github.event_name == 'workflow_dispatch' && inputs.urls != ''
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: .
@@ -253,7 +257,7 @@ jobs:
   importa-immagini:
     name: Importa immagini generate
     if: github.event_name == 'workflow_dispatch' && inputs.immagini != ''
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:
@@ -304,7 +308,7 @@ jobs:
     name: IndexNow dopo il deploy di produzione
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     needs: qualita
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
