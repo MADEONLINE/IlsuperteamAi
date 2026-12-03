@@ -2,7 +2,29 @@
 import { defineConfig } from 'astro/config';
 import sitemap, { ChangeFreqEnum } from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+import { readdirSync, readFileSync } from 'node:fs';
 import clinica from './src/data/clinica.json' with { type: 'json' };
+
+/**
+ * Schede dell'équipe ancora da validare. Il sito le pubblica con `noindex`
+ * finché il medico non ha riletto il proprio testo e dato il consenso, e
+ * vanno tolte anche dalla sitemap: dire a un motore «indicizza questa pagina»
+ * e insieme «non indicizzarla» è una contraddizione, che Search Console
+ * riporta come errore di indicizzazione. Chi guarda il rapporto vede decine
+ * di pagine in errore e non distingue più un problema vero da questo.
+ *
+ * `daValidare` vale true anche quando il campo manca, come da schema: qui si
+ * esclude quindi tutto ciò che non dichiara esplicitamente `false`.
+ */
+const EQUIPE_NON_INDICIZZABILE = new Set(
+  readdirSync('./src/content/equipe')
+    .filter((file) => file.endsWith('.md'))
+    .filter(
+      (file) =>
+        !/^daValidare:\s*false\s*$/m.test(readFileSync(`./src/content/equipe/${file}`, 'utf8')),
+    )
+    .map((file) => `/equipe/${file.replace(/\.md$/, '')}`),
+);
 
 /**
  * Configurazione Astro — Clinica Veterinaria del Bosco.
@@ -61,7 +83,10 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      filter: (page) => !/\/(grazie|404)$/.test(page),
+      filter: (page) => {
+        const percorso = new URL(page).pathname.replace(/\/$/, '');
+        return !/\/(grazie|404)$/.test(percorso) && !EQUIPE_NON_INDICIZZABILE.has(percorso);
+      },
       changefreq: 'weekly',
       priority: 0.7,
       serialize(item) {

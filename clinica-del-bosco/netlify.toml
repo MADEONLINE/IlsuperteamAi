@@ -22,6 +22,20 @@
   CHECK_DATA_STRICT = "1"
 
 # ---------- Redirect 301: domini alternativi → canonico (vedi redirects.map) ----------
+
+# Il sottodominio tecnico serve lo stesso sito del dominio vero: senza questa
+# regola è una copia integrale su un secondo indirizzo, che i motori possono
+# indicizzare al posto del dominio della clinica. La regola vale solo per
+# l'host esatto, quindi le anteprime di ramo
+# (nome-del-ramo--anteprima-clinica-del-bosco.netlify.app) e i permalink dei
+# singoli deploy continuano a funzionare: servono per provare il sito prima
+# della pubblicazione.
+[[redirects]]
+  from = "https://anteprima-clinica-del-bosco.netlify.app/*"
+  to = "https://clinicaveterinariadelbosco.it/:splat"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "https://www.clinicaveterinariadelbosco.it/*"
   to = "https://clinicaveterinariadelbosco.it/:splat"
