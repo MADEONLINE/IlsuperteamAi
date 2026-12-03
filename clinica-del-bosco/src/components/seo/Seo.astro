@@ -65,7 +65,9 @@ const ogImage = immagine.startsWith('http')
   : anteprima
     ? `${baseAnteprima}${immagine}`
     : urlAssoluto(immagine);
-const ogUrl = anteprima ? `${baseAnteprima}${percorso === '/' ? '/' : percorso.replace(/\/$/, '')}` : canonical;
+const ogUrl = anteprima
+  ? `${baseAnteprima}${percorso === '/' ? '/' : percorso.replace(/\/$/, '')}`
+  : canonical;
 ---
 
 <title>{titoloFinale}</title>

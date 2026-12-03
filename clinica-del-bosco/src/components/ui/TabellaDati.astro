@@ -9,20 +9,29 @@ interface Props {
   class?: string;
 }
 const { tabella, class: classe = '' } = Astro.props;
+
+/*
+ * I ruoli ARIA qui sotto sembrano ridondanti e per una tabella normale lo
+ * sarebbero, ma questa su mobile diventa un elenco di schede: `display: block`
+ * sulle celle cancella la semantica di tabella che il browser deduce dai tag,
+ * e senza i ruoli espliciti uno screen reader legge una sequenza di testi
+ * slegati invece di righe e colonne. Le regole di lint non vedono il CSS, e
+ * togliendo i ruoli per farle tacere si romperebbe proprio l'accessibilità che
+ * vogliono proteggere.
+ */
+/* eslint-disable astro/jsx-a11y/no-redundant-roles */
+/* eslint-disable astro/jsx-a11y/no-interactive-element-to-noninteractive-role */
 ---
 
-<div
-  class:list={['tabella-dati', classe]}
-  tabindex="0"
-  role="region"
-  aria-label={tabella.titolo}
->
+<div class:list={['tabella-dati', classe]} tabindex="0" role="region" aria-label={tabella.titolo}>
   <table role="table">
     <caption>{tabella.titolo}</caption>
     <thead role="rowgroup">
       <tr role="row">
         {tabella.intestazioni.map((h) => (
-          <th scope="col" role="columnheader">{h}</th>
+          <th scope="col" role="columnheader">
+            {h}
+          </th>
         ))}
       </tr>
     </thead>
@@ -31,9 +40,13 @@ const { tabella, class: classe = '' } = Astro.props;
         <tr role="row">
           {r.map((c, i) =>
             i === 0 ? (
-              <th scope="row" role="rowheader">{c}</th>
+              <th scope="row" role="rowheader">
+                {c}
+              </th>
             ) : (
-              <td role="cell" data-etichetta={tabella.intestazioni[i]}>{c}</td>
+              <td role="cell" data-etichetta={tabella.intestazioni[i]}>
+                {c}
+              </td>
             ),
           )}
         </tr>

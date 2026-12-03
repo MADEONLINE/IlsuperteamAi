@@ -54,7 +54,9 @@ const tipoEtichetta = (m: CollectionEntry<'equipe'>) =>
               <span class="block font-sans font-bold text-testo group-hover:text-primario-link">
                 {m.data.titolo} {m.data.nome}
               </span>
-              <span class="block text-sm text-testo-secondario">{ambiti[m.id] ?? m.data.ruolo}</span>
+              <span class="block text-sm text-testo-secondario">
+                {ambiti[m.id] ?? m.data.ruolo}
+              </span>
               <span class="mt-1 block text-xs font-semibold uppercase tracking-wider text-testo-secondario">
                 {tipoEtichetta(m)}
               </span>

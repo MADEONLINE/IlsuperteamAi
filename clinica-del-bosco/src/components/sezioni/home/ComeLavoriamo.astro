@@ -13,22 +13,26 @@ import Sezione from '@ui/Sezione.astro';
 const passi = [
   {
     titolo: 'Ascoltiamo e visitiamo',
-    testo: 'Il medico raccoglie la storia del tuo animale, lo visita dalla testa alla coda e ti spiega cosa ha trovato.',
+    testo:
+      'Il medico raccoglie la storia del tuo animale, lo visita dalla testa alla coda e ti spiega cosa ha trovato.',
     scatto: '08',
   },
   {
     titolo: 'Decidi tu, con un preventivo',
-    testo: 'Se servono esami o un intervento ricevi prima un preventivo scritto: nessun esame parte senza il tuo consenso.',
+    testo:
+      'Se servono esami o un intervento ricevi prima un preventivo scritto: nessun esame parte senza il tuo consenso.',
     scatto: '05',
   },
   {
     titolo: 'Esami e intervento qui',
-    testo: "TC, radiografie, sale chirurgiche e ricovero sono nella stessa sede: il tuo animale non va portato altrove.",
+    testo:
+      'TC, radiografie, sale chirurgiche e ricovero sono nella stessa sede: il tuo animale non va portato altrove.',
     scatto: '04',
   },
   {
     titolo: 'A casa con un piano',
-    testo: 'Ricevi il referto scritto, le terapie, la data del prossimo controllo e i recapiti per i dubbi.',
+    testo:
+      'Ricevi il referto scritto, le terapie, la data del prossimo controllo e i recapiti per i dubbi.',
     scatto: '35',
   },
 ] as const;
@@ -58,7 +62,10 @@ const passi = [
 
   <ol class="percorso mt-12 grid gap-0 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
     {passi.map((p, i) => (
-      <li class="passo rivela relative flex gap-4 pb-8 last:pb-0 sm:block sm:pb-0" style={`--i:${i}`}>
+      <li
+        class="passo rivela relative flex gap-4 pb-8 last:pb-0 sm:block sm:pb-0"
+        style={`--i:${i}`}
+      >
         {i < passi.length - 1 && (
           <span
             class="absolute bottom-1 left-6 top-14 w-0.5 -translate-x-1/2 rounded-full bg-bordo sm:hidden"

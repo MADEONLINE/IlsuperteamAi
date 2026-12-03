@@ -58,7 +58,11 @@ async function logo() {
  * @param {{ titolo: string, sotto?: string, piede?: string }} dati
  * @returns {Promise<Buffer>} PNG 1200×630
  */
-export async function schedaCondivisione({ titolo, sotto = '', piede = 'Pronto soccorso 24 ore su 24 · 081 7763859 · Portici (NA)' }) {
+export async function schedaCondivisione({
+  titolo,
+  sotto = '',
+  piede = 'Pronto soccorso 24 ore su 24 · 081 7763859 · Portici (NA)',
+}) {
   const { righe, dim } = impagina(titolo);
   const inizio = 290;
   const passo = dim + 12;

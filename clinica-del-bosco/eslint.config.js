@@ -24,7 +24,8 @@ export default [
     },
   },
   {
-    files: ['scripts/**/*.mjs'],
+    // Script da riga di comando: stampare a schermo è il loro lavoro.
+    files: ['scripts/**/*.mjs', 'email-notifiche/**/*.mjs'],
     rules: { 'no-console': 'off' },
   },
 ];
