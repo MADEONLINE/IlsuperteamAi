@@ -1,10 +1,12 @@
 # Clinica Veterinaria del bosco — robots.txt
 # Vogliamo essere trovati e citati: i crawler dei motori e dei sistemi AI sono benvenuti.
 
+# Nessun Disallow: le pagine che non vogliamo indicizzare (ringraziamenti, 404)
+# portano `noindex` nella pagina stessa. Bloccarne la scansione otterrebbe
+# l'opposto — il crawler non leggerebbe mai quel noindex, e una pagina bloccata
+# ma linkata può finire comunque in elenco, senza nemmeno la descrizione.
 User-agent: *
 Allow: /
-Disallow: /prenota/grazie
-Disallow: /per-i-colleghi/grazie
 
 # Motori di ricerca
 User-agent: Googlebot

@@ -112,29 +112,25 @@ const recensioniVisibili = recensioni.recensioni.slice(0, 3) as Array<{
 
       <div class="contenitore grid w-full items-end gap-10 pb-12 pt-[58vw] lg:grid-cols-12 lg:items-center lg:py-14">
         <div class="lg:col-span-5">
-          <div class="entra" style="--i:0">
+          <div class="entra ritardo-0">
             <Etichetta tono="inverso" class="mb-4">
               Clinica veterinaria a Portici
             </Etichetta>
           </div>
           <h1
             id="hero-titolo"
-            class="entra text-5xl leading-[0.98] tracking-tight sm:text-6xl xl:text-7xl"
-            style="--i:1"
+            class="entra text-5xl leading-[0.98] tracking-tight sm:text-6xl xl:text-7xl ritardo-1"
           >
             {clinica.nome}
           </h1>
-          <p
-            class="entra mt-5 font-display text-2xl italic text-accento-inverso md:text-3xl"
-            style="--i:2"
-          >
+          <p class="entra mt-5 font-display text-2xl italic text-accento-inverso md:text-3xl ritardo-2">
             {tagline}
           </p>
-          <p class="entra prosa mt-5 text-lg text-testo/85 md:text-xl" style="--i:3">
+          <p class="entra prosa mt-5 text-lg text-testo/85 md:text-xl ritardo-3">
             Accogliamo cani, gatti e animali esotici con lo stesso impegno: ascoltiamo chi li ama,
             capiamo di cosa hanno bisogno e li curiamo con competenza e dedizione.
           </p>
-          <div class="entra mt-8 flex flex-col gap-3 sm:flex-row" style="--i:4">
+          <div class="entra mt-8 flex flex-col gap-3 sm:flex-row ritardo-4">
             <Bottone href="/prenota" variante="primario" dimensione="lg" icona="calendario">
               Prenota una visita
             </Bottone>
@@ -148,7 +144,7 @@ const recensioniVisibili = recensioni.recensioni.slice(0, 3) as Array<{
               Scopri i servizi
             </Bottone>
           </div>
-          <p class="entra mt-5 text-sm text-testo/80" style="--i:5">
+          <p class="entra mt-5 text-sm text-testo/80 ritardo-5">
             È la prima volta da noi?{' '}
             <a href="/prima-visita" class="text-testo">
               Ecco come funziona la prima visita
@@ -157,10 +153,7 @@ const recensioniVisibili = recensioni.recensioni.slice(0, 3) as Array<{
         </div>
 
         <!-- Riquadro orari e contatti, in vetro sopra la foto (solo schermi larghi) -->
-        <div
-          class="entra hidden lg:col-span-4 lg:col-start-9 lg:block lg:self-end xl:col-span-3 xl:col-start-10"
-          style="--i:6"
-        >
+        <div class="entra hidden lg:col-span-4 lg:col-start-9 lg:block lg:self-end xl:col-span-3 xl:col-start-10 ritardo-6">
           <div class="vetro vetro-scuro rounded-[1.75rem] p-6">
             <ul class="space-y-4 text-sm">
               <li class="flex items-start gap-3">
@@ -203,7 +196,7 @@ const recensioniVisibili = recensioni.recensioni.slice(0, 3) as Array<{
     <Sezione tono="base" compatta class="!pt-0" etichettaAria="Da dove vuoi cominciare">
       <ul class="grid gap-4 md:grid-cols-[1fr_1fr_1.15fr]">
         {porte.map((p, i) => (
-          <li class="rivela" style={`--i:${i}`}>
+          <li class={`rivela ritardo-${Math.min(i, 11)}`}>
             <a
               href={p.href}
               class:list={[
@@ -250,7 +243,7 @@ const recensioniVisibili = recensioni.recensioni.slice(0, 3) as Array<{
       </div>
       <ul class="mt-12 grid gap-x-5 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
         {inEvidenza.map((s, i) => (
-          <li class="rivela" style={`--i:${i % 4}`}>
+          <li class={`rivela ritardo-${Math.min(i % 4, 11)}`}>
             <CardServizio servizio={s} />
           </li>
         ))}
@@ -347,7 +340,7 @@ const recensioniVisibili = recensioni.recensioni.slice(0, 3) as Array<{
       </div>
       <ul class="mt-12 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-x-6">
         {medici.map((m, i) => (
-          <li class="rivela" style={`--i:${i}`}>
+          <li class={`rivela ritardo-${Math.min(i, 11)}`}>
             <a href={`/equipe/${m.id}`} class="zoom-foto group block no-underline">
               <Foto
                 ratio="4/5"
@@ -378,8 +371,7 @@ const recensioniVisibili = recensioni.recensioni.slice(0, 3) as Array<{
         <ul class="mt-10 grid gap-5 md:grid-cols-3">
           {recensioniVisibili.map((r, i) => (
             <li
-              class="rivela q-bordo rounded-[1.6rem] border border-bordo bg-sfondo-rialzato p-7 ombra-morbida"
-              style={`--i:${i}`}
+              class={`rivela q-bordo rounded-[1.6rem] border border-bordo bg-sfondo-rialzato p-7 ombra-morbida ritardo-${Math.min(i, 11)}`}
             >
               <p class="flex gap-0.5 text-oro" aria-label={`${r.stelle} stelle su 5`}>
                 {Array.from({ length: r.stelle }).map(() => (
@@ -458,7 +450,7 @@ const recensioniVisibili = recensioni.recensioni.slice(0, 3) as Array<{
           </div>
           <ul class="mt-8 space-y-4">
             {articoli.map((a, i) => (
-              <li class="rivela" style={`--i:${i}`}>
+              <li class={`rivela ritardo-${Math.min(i, 11)}`}>
                 <a
                   href={`/magazine/${a.id}`}
                   class="zoom-foto group grid grid-cols-[6.5rem_1fr] items-center gap-5 rounded-[1.4rem] border border-bordo bg-sfondo-rialzato p-3 no-underline transition duration-500 ease-morbido hover:-translate-y-0.5 hover:border-primario/60 sm:grid-cols-[9rem_1fr]"

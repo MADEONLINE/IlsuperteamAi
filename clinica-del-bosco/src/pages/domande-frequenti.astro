@@ -37,11 +37,15 @@ const descrizione =
   etichetta="FAQ"
   briciole={[{ nome: 'Domande frequenti', href: '/domande-frequenti' }]}
   jsonLd={[
+    // CollectionPage, non FAQPage: il FAQPage con le domande vere lo emette
+    // `faqPage()` qui sotto. Dichiararne due sulla stessa URL — uno dei quali
+    // senza `mainEntity`, quindi invalido — lascia al motore la scelta di quale
+    // considerare, e intanto riempie di errori il rapporto di Search Console.
     webPage({
       url: '/domande-frequenti',
       titolo: 'Domande frequenti',
       descrizione,
-      tipo: 'FAQPage',
+      tipo: 'CollectionPage',
     }),
     faqPage(voci.map((v) => ({ domanda: v.data.domanda, risposta: v.testo }))),
   ]}

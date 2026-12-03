@@ -49,7 +49,7 @@ In tutti questi casi la TC non sostituisce gli altri esami: li completa. Il medi
 
 ## La TC richiede l'anestesia?
 
-Sì, nella quasi totalità dei casi. L'esame richiede che l'animale resti perfettamente immobile per alcuni minuti, e un movimento anche piccolo produce immagini sfocate. Una sedazione profonda o un'anestesia generale breve garantiscono immagini di qualità e un'esperienza senza stress per l'animale.
+Sì, nella quasi totalità dei casi. L'esame richiede che l'animale resti perfettamente immobile per alcuni minuti, e un movimento anche piccolo produce immagini sfocate. Una sedazione profonda o un'anestesia generale breve permettono di ottenere immagini nitide e di evitare all'animale il disagio dell'immobilità forzata.
 
 Il protocollo viene scelto dopo la visita e gli esami del sangue, ed è adattato a età, peso e condizioni. Durante l'esame l'animale è collegato a un monitor che registra frequenza cardiaca, respiro, ossigenazione e temperatura; un membro dell'équipe è dedicato solo a questo. Nei pazienti fragili o traumatizzati la stabilizzazione precede sempre l'esame.
 

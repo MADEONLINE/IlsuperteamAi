@@ -142,7 +142,9 @@ const faqJson = servizio.data.faq;
       briciole,
       specialita: 'Emergency',
     }),
-    faqPage(faqJson),
+    // Solo se ci sono davvero domande: un FAQPage con `mainEntity` vuoto è
+    // formalmente invalido e finisce fra gli errori di Search Console.
+    ...(faqJson.length > 0 ? [faqPage(faqJson)] : []),
   ]}
 >
   <!-- ABOVE THE FOLD -->
@@ -442,17 +444,19 @@ const faqJson = servizio.data.faq;
           </li>
         </ol>
       </div>
-      <aside class="lg:col-span-5">
-        <h2 class="font-sans text-xl font-bold">Domande frequenti sulle urgenze</h2>
-        <dl class="mt-4 divide-y divide-bordo">
-          {faqJson.map((f) => (
-            <div class="py-4">
-              <dt class="font-semibold">{f.domanda}</dt>
-              <dd class="mt-1 text-testo-secondario">{f.risposta}</dd>
-            </div>
-          ))}
-        </dl>
-      </aside>
+      {faqJson.length > 0 && (
+        <aside class="lg:col-span-5">
+          <h2 class="font-sans text-xl font-bold">Domande frequenti sulle urgenze</h2>
+          <dl class="mt-4 divide-y divide-bordo">
+            {faqJson.map((f) => (
+              <div class="py-4">
+                <dt class="font-semibold">{f.domanda}</dt>
+                <dd class="mt-1 text-testo-secondario">{f.risposta}</dd>
+              </div>
+            ))}
+          </dl>
+        </aside>
+      )}
     </div>
     <div class="mt-12 grid gap-4 md:grid-cols-2">
       <section

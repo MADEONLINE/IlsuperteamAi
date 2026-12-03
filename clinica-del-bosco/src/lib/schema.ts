@@ -97,10 +97,17 @@ export function webSite(): JsonLd {
 }
 
 /** BreadcrumbList a partire dalle briciole visibili (stessa fonte: mai disallineati). */
-export function breadcrumbList(briciole: Briciola[]): JsonLd {
+/**
+ * `urlPagina` dà al nodo un `@id` stabile. Serve perché lo stesso percorso di
+ * navigazione viene nominato due volte sulla stessa pagina — dal componente
+ * visibile e dalla scheda MedicalWebPage — e senza identificatore un parser
+ * vede due BreadcrumbList distinti invece di due menzioni dello stesso.
+ */
+export function breadcrumbList(briciole: Briciola[], urlPagina?: string): JsonLd {
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
+    ...(urlPagina ? { '@id': `${urlAssoluto(urlPagina)}#briciole` } : {}),
     itemListElement: briciole.map((b, i) => ({
       '@type': 'ListItem',
       position: i + 1,
@@ -161,7 +168,8 @@ export function medicalWebPage(opzioni: {
     };
     pagina['reviewedBy'] = pagina['author'];
   }
-  pagina['breadcrumb'] = breadcrumbList([{ nome: 'Home', href: '/' }, ...opzioni.briciole]);
+  // Citazione, non copia: il nodo completo lo pubblica il componente visibile.
+  pagina['breadcrumb'] = { '@id': `${urlAssoluto(opzioni.url)}#briciole` };
   return pagina;
 }
 

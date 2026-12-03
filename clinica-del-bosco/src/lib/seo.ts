@@ -14,7 +14,13 @@ export function titoloCompleto(titolo: string, conBrand = true): string {
   if (!conBrand || t.includes(clinica.nome) || t.includes(BRAND_TITLE)) return t;
   const conCoda = (x: string) => `${x} | ${BRAND_TITLE}`;
   if (conCoda(t).length <= MAX_TITLE) return conCoda(t);
-  const breve = t.includes(':') ? t.slice(0, t.indexOf(':')).trim() : t;
+  // Il titolo si accorcia al primo separatore utile, non solo ai due punti:
+  // un titolo spezzato da un punto di domanda («Quando è davvero un'urgenza?
+  // 10 segni…») non trovava dove tagliare, restava intero e perdeva il nome
+  // della clinica — l'unica pagina del sito senza marchio nel titolo.
+  const separatore = [...t].findIndex((c) => ':?—·'.includes(c));
+  const breve =
+    separatore > 0 ? t.slice(0, separatore + (t[separatore] === '?' ? 1 : 0)).trim() : t;
   if (conCoda(breve).length <= MAX_TITLE) return conCoda(breve);
   return breve;
 }

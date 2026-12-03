@@ -91,30 +91,27 @@ const tipoSchema =
     <div class="contenitore grid gap-10 py-12 md:py-16 lg:grid-cols-12 lg:items-center lg:py-20">
       <div class="min-w-0 lg:col-span-7">
         <Briciole briciole={briciole} class="entra mb-6" />
-        <div class="entra mb-4 flex items-center gap-3" style="--i:1">
+        <div class="entra mb-4 flex items-center gap-3 ritardo-1">
           <span class="badge-icona size-12 rounded-2xl">
             <Icona nome={servizio.data.icona as NomeIcona} duo class="size-7" />
           </span>
           <Etichetta>{categorie[servizio.data.categoria]}</Etichetta>
         </div>
         <!-- Titoli lunghi con parole lunghe (odontostomatologia, gastroenterologia): corpo misurato, sillabazione e a capo bilanciato, mai sotto la foto -->
-        <h1
-          class="entra text-4xl tracking-tight hyphens-auto [overflow-wrap:break-word] [text-wrap:balance] md:text-5xl lg:text-4xl xl:text-5xl"
-          style="--i:2"
-        >
+        <h1 class="entra text-4xl tracking-tight hyphens-auto [overflow-wrap:break-word] [text-wrap:balance] md:text-5xl lg:text-4xl xl:text-5xl ritardo-2">
           {servizio.data.titolo}
         </h1>
-        <p class="entra prosa mt-5 text-lg text-testo-secondario md:text-xl" style="--i:3">
+        <p class="entra prosa mt-5 text-lg text-testo-secondario md:text-xl ritardo-3">
           {servizio.data.sottotitolo}
         </p>
-        <ul class="entra mt-5 flex flex-wrap gap-2" style="--i:4" aria-label="Specie trattate">
+        <ul class="entra mt-5 flex flex-wrap gap-2 ritardo-4" aria-label="Specie trattate">
           {servizio.data.specie.map((s) => (
             <li class="rounded-pill border border-bordo bg-sfondo-rialzato px-3.5 py-1 text-sm font-semibold">
               {specieEtichetta[s]}
             </li>
           ))}
         </ul>
-        <div class="entra mt-8 flex flex-col gap-3 sm:flex-row" style="--i:5">
+        <div class="entra mt-8 flex flex-col gap-3 sm:flex-row ritardo-5">
           <Bottone
             href={`/prenota?motivo=${servizio.id}`}
             variante="primario"
@@ -199,7 +196,7 @@ const tipoSchema =
       <h2 class="filetto text-3xl tracking-tight md:text-4xl">Servizi collegati</h2>
       <ul class="mt-10 grid gap-x-5 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
         {correlati.map((c, i) => (
-          <li class="rivela" style={`--i:${i}`}>
+          <li class={`rivela ritardo-${Math.min(i, 11)}`}>
             <CardServizio servizio={c} />
           </li>
         ))}

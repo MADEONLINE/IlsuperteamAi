@@ -16,6 +16,39 @@ import clinica from './src/data/clinica.json' with { type: 'json' };
  * `daValidare` vale true anche quando il campo manca, come da schema: qui si
  * esclude quindi tutto ciò che non dichiara esplicitamente `false`.
  */
+/**
+ * Data di ultima revisione per le pagine che ne hanno una dichiarata. Finisce
+ * nella sitemap come `lastmod`: è l'unico dei tre campi facoltativi che Google
+ * dice di usare davvero — `changefreq` e `priority` li ignora da anni — e serve
+ * a far ripassare il crawler quando un contenuto cambia.
+ *
+ * Solo date vere: una data inventata, o uguale per tutte le pagine, vale meno
+ * di nessuna data, perché il motore smette di fidarsi del segnale.
+ */
+/**
+ * @param {string} cartella - sottocartella di src/content
+ * @param {string} prefissoUrl - percorso pubblico corrispondente
+ * @returns {Array<[string, string]>} coppie percorso → data di revisione
+ */
+function revisioni(cartella, prefissoUrl) {
+  /** @type {Array<[string, string]>} */
+  const voci = [];
+  for (const file of readdirSync(`./src/content/${cartella}`)) {
+    if (!file.endsWith('.md')) continue;
+    const testo = readFileSync(`./src/content/${cartella}/${file}`, 'utf8');
+    const trovata = /^dataRevisione:\s*(\d{4}-\d{2}-\d{2})/m.exec(testo);
+    const data = trovata?.[1];
+    if (data) voci.push([`${prefissoUrl}/${file.replace(/\.md$/, '')}`, data]);
+  }
+  return voci;
+}
+
+const ULTIMA_REVISIONE = new Map([
+  ...revisioni('servizi', '/servizi'),
+  ...revisioni('articoli', '/magazine'),
+  ...revisioni('campagne', '/campagne'),
+]);
+
 const EQUIPE_NON_INDICIZZABILE = new Set(
   readdirSync('./src/content/equipe')
     .filter((file) => file.endsWith('.md'))
@@ -90,6 +123,9 @@ export default defineConfig({
       changefreq: 'weekly',
       priority: 0.7,
       serialize(item) {
+        const percorso = new URL(item.url).pathname.replace(/\/$/, '');
+        const revisione = ULTIMA_REVISIONE.get(percorso);
+        if (revisione) item.lastmod = `${revisione}T00:00:00+01:00`;
         // Priorità più alta per le pagine commercialmente critiche.
         if (
           /\/(pronto-soccorso|prenota)$/.test(item.url) ||

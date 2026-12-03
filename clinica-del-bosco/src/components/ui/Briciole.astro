@@ -46,4 +46,4 @@ const tutte: Briciola[] = [{ nome: 'Home', href: '/' }, ...briciole];
     })}
   </ol>
 </nav>
-<JsonLd dati={breadcrumbList(tutte)} />
+<JsonLd dati={breadcrumbList(tutte, Astro.url.pathname)} />

@@ -60,13 +60,11 @@ const colore: Colore = coloriArea[area] ?? 'verde';
           {etichetta}
         </Etichetta>
       )}
-      <h1 class="entra max-w-4xl text-4xl tracking-tight md:text-6xl" style="--i:1">
-        {h1}
-      </h1>
+      <h1 class="entra max-w-4xl text-4xl tracking-tight md:text-6xl ritardo-1">{h1}</h1>
       {sottotitolo && (
         <p
-          style="--i:2"
           class:list={[
+            'ritardo-2',
             'entra prosa mt-5 text-lg md:text-xl',
             inverso ? 'text-testo/85' : 'text-testo-secondario',
           ]}

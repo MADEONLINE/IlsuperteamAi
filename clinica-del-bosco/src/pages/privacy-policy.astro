@@ -57,7 +57,7 @@ import { clinica, emailPrincipale, indirizzoRiga } from '@lib/clinica';
         </td>
         <td>Valutare la candidatura e ricontattarti per un eventuale colloquio</td>
         <td>Misure precontrattuali su richiesta dell'interessato (art. 6.1.b)</td>
-        <td>Per il tempo necessario alla selezione</td>
+        <td>24 mesi dall'invio</td>
       </tr>
       <tr>
         <td>
@@ -79,9 +79,13 @@ import { clinica, emailPrincipale, indirizzoRiga } from '@lib/clinica';
   <h2>Destinatari</h2>
   <p>
     I dati dei form sono ricevuti tramite il servizio Netlify Forms (Netlify Inc.), che agisce come
-    responsabile del trattamento, e conservati nel pannello riservato della clinica. Una copia di
-    ogni richiesta arriva per email alla casella della clinica, gestita con il servizio Gmail di
-    Google. Non cediamo dati a terzi per finalità di marketing. I dati clinici possono essere
+    responsabile del trattamento, e conservati nel pannello riservato della clinica. Ogni richiesta
+    viene poi inoltrata a un servizio di automazione (n8n), che compone l'avviso per la reception e
+    ne registra gli estremi in un foglio di lavoro condiviso con il personale della clinica: serve a
+    non perdere nessuna richiesta e a sapere quali sono già state richiamate. L'avviso arriva alla
+    casella della clinica, gestita con il servizio Gmail di Google. Tutti questi fornitori trattano
+    i dati per nostro conto, su nostra istruzione e in base a un accordo ai sensi dell'art. 28 del
+    Regolamento. Non cediamo dati a terzi per finalità di marketing. I dati clinici possono essere
     condivisi con il veterinario curante o inviante per la continuità delle cure.
   </p>
   <h2>I tuoi diritti</h2>

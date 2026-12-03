@@ -963,6 +963,52 @@
     transition-delay: calc(var(--i, 0) * 90ms);
   }
 
+  /*
+   * Il turno di ciascun elemento si dichiara con una classe, non con un
+   * attributo `style`. La CSP del sito consente gli stili solo per hash, e un
+   * hash non può coprire un attributo: ogni `style="--i:N"` veniva rifiutato
+   * dal browser — 251 rifiuti su tutto il sito — e `var(--i, 0)` ricadeva su
+   * zero. Risultato: la cascata non esisteva, gli elementi comparivano tutti
+   * insieme. Con le classi il valore arriva dal foglio di stile esterno, che
+   * la CSP consente, e l'effetto funziona per davvero.
+   */
+  .ritardo-0 {
+    --i: 0;
+  }
+  .ritardo-1 {
+    --i: 1;
+  }
+  .ritardo-2 {
+    --i: 2;
+  }
+  .ritardo-3 {
+    --i: 3;
+  }
+  .ritardo-4 {
+    --i: 4;
+  }
+  .ritardo-5 {
+    --i: 5;
+  }
+  .ritardo-6 {
+    --i: 6;
+  }
+  .ritardo-7 {
+    --i: 7;
+  }
+  .ritardo-8 {
+    --i: 8;
+  }
+  .ritardo-9 {
+    --i: 9;
+  }
+  .ritardo-10 {
+    --i: 10;
+  }
+  .ritardo-11 {
+    --i: 11;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .nastro__traccia,
     .hero-foto picture,

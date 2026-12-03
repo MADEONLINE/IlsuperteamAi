@@ -63,8 +63,7 @@ const passi = [
   <ol class="percorso mt-12 grid gap-0 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
     {passi.map((p, i) => (
       <li
-        class="passo rivela relative flex gap-4 pb-8 last:pb-0 sm:block sm:pb-0"
-        style={`--i:${i}`}
+        class={`passo rivela relative flex gap-4 pb-8 last:pb-0 sm:block sm:pb-0 ritardo-${Math.min(i, 11)}`}
       >
         {i < passi.length - 1 && (
           <span
