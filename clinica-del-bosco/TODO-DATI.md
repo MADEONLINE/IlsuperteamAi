@@ -74,24 +74,23 @@ stato sostituito da un assistente che accompagna tra le pagine.
 5. 🟡 **Numeri d'Ordine** dei restanti 12 medici e conferma che la provincia degli
    altri otto sia Napoli (dedotta). Non è un obbligo di legge: lo è solo per il
    direttore sanitario, già inserito.
-6. 🟠 **Notifica via email dei moduli — da impostare a mano nel pannello.**
-   Il rilevamento moduli è attivo e verificato (18/09/2026): prenotazione, caso
-   collega e candidatura vengono raccolti e finiscono nella bacheca del progetto.
-   Manca solo l'inoltro per email. **Indirizzi decisi dalla direzione:**
-   - `clinicadelbosco@alice.it` — la clinica;
-   - `dessenama@gmail.com` — **solo per i test di questa fase, da togliere prima
-     del go-live**: le richieste contengono dati personali (nome, telefono,
-     email, dati dell'animale) e non devono continuare ad arrivare su una casella
-     personale una volta finito il collaudo.
+6. ~~**Notifica via email dei moduli**~~ → ✅ impostata il 27/11/2026: tutti e
+   tre i moduli (prenotazione, caso collega, candidatura) inoltrano a
+   `clinicadelbosco10@gmail.com`, lo stesso indirizzo pubblicato sul sito. La
+   privacy policy lo dichiara (richieste gestite con il servizio Gmail di
+   Google). Gli indirizzi ipotizzati a settembre — `clinicadelbosco@alice.it` e
+   `dessenama@gmail.com` per i collaudi — **non sono stati usati**: niente da
+   rimuovere prima del go-live.
 
-   Come si imposta, per ciascuno dei tre moduli: Netlify → progetto
+   Dove si cambia, per ciascun modulo: Netlify → progetto
    _anteprima-clinica-del-bosco_ → **Forms** → si sceglie il modulo → **Form
-   notifications** → _Add notification_ → **Email notification** → si incolla
-   l'indirizzo. Va ripetuto per i due indirizzi e per i tre moduli.
+   notifications**. Non è leggibile né modificabile da qui: il connettore
+   Netlify espone l'attivazione dei moduli e le richieste ricevute, non le
+   notifiche.
 
-   Non è automatizzabile da qui: il connettore Netlify espone l'attivazione dei
-   moduli e la gestione delle richieste, non le notifiche, e l'API non è
-   raggiungibile da questo ambiente.
+   Quando le caselle sul dominio saranno attive (voce 20), l'inoltro va spostato
+   su `info@clinicaveterinariadelbosco.it` insieme a
+   `contatti.email.proposta.attiva = true`.
 
 7. 🟡 **Dominio e caselle email**: pubblicazione su clinicaveterinariadelbosco.it,
    redirect dei due domini alternativi, attivazione di info@ e urgenze@.
