@@ -74,23 +74,35 @@ stato sostituito da un assistente che accompagna tra le pagine.
 5. 🟡 **Numeri d'Ordine** dei restanti 12 medici e conferma che la provincia degli
    altri otto sia Napoli (dedotta). Non è un obbligo di legge: lo è solo per il
    direttore sanitario, già inserito.
-6. ~~**Notifica via email dei moduli**~~ → ✅ impostata il 27/11/2026: tutti e
-   tre i moduli (prenotazione, caso collega, candidatura) inoltrano a
-   `clinicadelbosco10@gmail.com`, lo stesso indirizzo pubblicato sul sito. La
-   privacy policy lo dichiara (richieste gestite con il servizio Gmail di
-   Google). Gli indirizzi ipotizzati a settembre — `clinicadelbosco@alice.it` e
-   `dessenama@gmail.com` per i collaudi — **non sono stati usati**: niente da
-   rimuovere prima del go-live.
+6. ~~**Notifica via email dei moduli**~~ → ✅ **attiva e verificata il
+   03/12/2026**: tutti e tre i moduli (prenotazione, caso collega, candidatura)
+   inoltrano a `clinicadelbosco10@gmail.com`, lo stesso indirizzo pubblicato sul
+   sito e dichiarato nella privacy policy.
 
-   Dove si cambia, per ciascun modulo: Netlify → progetto
-   _anteprima-clinica-del-bosco_ → **Forms** → si sceglie il modulo → **Form
-   notifications**. Non è leggibile né modificabile da qui: il connettore
-   Netlify espone l'attivazione dei moduli e le richieste ricevute, non le
-   notifiche.
+   🟠 **In più, solo per i collaudi: `dessenama@gmail.com`. Va rimossa prima del
+   go-live** — le richieste contengono nome, telefono, email del proprietario e
+   dati dell'animale, e non devono continuare ad arrivare su una casella
+   personale.
+
+   **Attenzione a come funziona davvero** (ci è costato quattro giorni di
+   richieste senza risposta): creare la notifica non basta. Netlify manda
+   all'indirizzo un'email di conferma e **non inoltra nulla finché qualcuno non
+   clicca quel link**. Nel pannello la riga resta leggibile come «Waiting for …
+   to confirm», facile da scambiare per fatta. Era stata creata il 27/11 e mai
+   confermata: dal 30/11 al 03/12 quattro richieste di clienti sono rimaste solo
+   nella bacheca. Ogni volta che la notifica viene eliminata e ricreata, i link
+   di conferma precedenti smettono di funzionare: vale solo l'ultimo.
+
+   Come si verifica lo stato per davvero, senza fidarsi del pannello:
+   `GET https://api.netlify.com/api/v1/hooks?site_id=<id del progetto>`, e per
+   ogni voce con `event: submission_created` si guarda `pending_confirmation`.
+   Vuoto significa attiva. Serve un token personale Netlify; il connettore MCP
+   non espone le notifiche.
 
    Quando le caselle sul dominio saranno attive (voce 20), l'inoltro va spostato
    su `info@clinicaveterinariadelbosco.it` insieme a
-   `contatti.email.proposta.attiva = true`.
+   `contatti.email.proposta.attiva = true` — ricordando che anche il nuovo
+   indirizzo andrà confermato.
 
 7. 🟡 **Dominio e caselle email**: pubblicazione su clinicaveterinariadelbosco.it,
    redirect dei due domini alternativi, attivazione di info@ e urgenze@.
@@ -169,7 +181,7 @@ stato sostituito da un assistente che accompagna tra le pagine.
 | 23  | **Plausible** (o Umami): attivazione account                              | Analytics senza cookie (default). Il dominio è già impostato.                                                                                                                                                                         | plausible.io → aggiungere il sito                                        |
 | 24  | **GA4** (opzionale)                                                       | Attivato solo dopo consenso. Lasciare vuoto se non serve.                                                                                                                                                                             | `misurazione.ga4MeasurementId`                                           |
 | 25  | **IndexNow key**                                                          | Notifica immediata a Bing/Yandex dei nuovi contenuti (Fase 6)                                                                                                                                                                         | `misurazione.indexNowKey`                                                |
-| ~~26~~ | ~~Notifica email del form~~ → ✅ 27/11/2026, tutti i moduli → clinicadelbosco10@gmail.com                                               | Netlify Forms: impostare l'indirizzo della reception nelle notifiche (Fase 2)                                                                                                                                                         | Pannello Netlify → Forms → Notifications                                 |
+| ~~26~~ | ~~Notifica email del form~~ → ✅ **03/12/2026** (creata il 27/11 ma mai confermata, quindi inattiva fino al 03/12 — vedi voce 6), tutti i moduli → clinicadelbosco10@gmail.com                                               | Netlify Forms: impostare l'indirizzo della reception nelle notifiche (Fase 2)                                                                                                                                                         | Pannello Netlify → Forms → Notifications                                 |
 
 ## Come sapere se manca ancora qualcosa
 
