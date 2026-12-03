@@ -111,10 +111,8 @@ export default async (req) => {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        modulo,
         oggetto: composta.oggetto,
         html: composta.html,
-        urgente,
         ...riga(modulo, dati, ricevuta, urgente),
       }),
     });
