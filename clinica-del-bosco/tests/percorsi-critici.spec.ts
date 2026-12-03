@@ -14,7 +14,16 @@ test.describe('Percorso urgenza', () => {
     await page.goto('/');
     const chiama = page.locator(`a[href="${tel}"]:visible`).first();
     await expect(chiama).toBeVisible();
-    await expect(page.locator('.badge-aperto__testo').first()).toContainText(/Aperto ora/);
+  });
+
+  // Il badge "Aperto ora" è stato tolto dalla home a ottobre, su richiesta della
+  // clinica: la prova lo cercava ancora lì. Vive dove serve davvero — sulla
+  // pagina del pronto soccorso e su quella dei contatti — e lì va verificato.
+  test('il badge con lo stato di apertura è sulle pagine che lo usano', async ({ page }) => {
+    await page.goto('/pronto-soccorso');
+    await expect(page.locator('.badge-aperto__testo').first()).toBeVisible();
+    await page.goto('/contatti');
+    await expect(page.locator('.badge-aperto__testo').first()).toBeVisible();
   });
 
   test('/pronto-soccorso: CTA chiama sopra la piega e senza "chiuso"', async ({
@@ -191,6 +200,58 @@ test.describe('Marchio e stili', () => {
   });
 });
 
+test.describe('Si vede tutto su uno schermo piccolo', () => {
+  // Nessuna prova sorvegliava lo straripamento orizzontale, e il sito ci è
+  // finito dentro senza che nessuno se ne accorgesse: a 320px il pulsante del
+  // menu stava interamente fuori dallo schermo, irraggiungibile perché la
+  // pagina non scorre di lato, e toccare dove sembrava essere faceva partire
+  // una telefonata. 320px è anche ciò che vede chi ingrandisce al 400% su un
+  // portatile, quindi questa prova copre il requisito di reflow.
+  const pagine = [
+    '/',
+    '/pronto-soccorso',
+    '/prenota',
+    '/per-i-colleghi',
+    '/la-struttura',
+    '/equipe',
+    '/servizi',
+    '/contatti',
+    '/lavora-con-noi',
+    '/domande-frequenti',
+  ];
+
+  for (const percorso of pagine) {
+    test(`${percorso} non scorre in orizzontale a 320px`, async ({ browser }) => {
+      const contesto = await browser.newContext({ viewport: { width: 320, height: 568 } });
+      const pagina = await contesto.newPage();
+      await pagina.goto(percorso);
+      const misura = await pagina.evaluate(() => ({
+        contenuto: document.documentElement.scrollWidth,
+        schermo: document.documentElement.clientWidth,
+      }));
+      // Qualche pixel di tolleranza: gli arrotondamenti del browser ne
+      // producono uno o due senza che niente sia davvero fuori posto.
+      expect(
+        misura.contenuto - misura.schermo,
+        `${percorso} straripa di ${misura.contenuto - misura.schermo}px`,
+      ).toBeLessThanOrEqual(8);
+      await contesto.close();
+    });
+  }
+
+  test('il pulsante del menu è raggiungibile a 320px', async ({ browser }) => {
+    const contesto = await browser.newContext({ viewport: { width: 320, height: 568 } });
+    const pagina = await contesto.newPage();
+    await pagina.goto('/');
+    const menu = pagina.locator('.menu-toggle');
+    await expect(menu).toBeVisible();
+    await expect(menu).toBeInViewport();
+    await menu.click();
+    await expect(pagina.locator('#menu-mobile')).toBeVisible();
+    await contesto.close();
+  });
+});
+
 test.describe('Modulo di prenotazione', () => {
   // Invariante: o il modulo va a passi (e allora c'è "Continua"), oppure si
   // vede tutto in una schermata (e allora c'è "Invia la richiesta"). Lo stato
@@ -239,7 +300,7 @@ test.describe('Modulo di prenotazione', () => {
     await pagina.getByLabel('Quanti anni ha?').selectOption('4-7');
     await pagina
       .locator('.passo[data-passo="2"] label')
-      .filter({ hasText: 'Vaccinazione o antiparassitari' })
+      .filter({ hasText: 'Vaccinazione o profilassi antiparassitaria' })
       .first()
       .click();
     await pagina
@@ -280,7 +341,7 @@ test.describe('Modulo di prenotazione', () => {
 
     await page
       .locator('.passo[data-passo="2"] label')
-      .filter({ hasText: 'Vaccinazione o antiparassitari' })
+      .filter({ hasText: 'Vaccinazione o profilassi antiparassitaria' })
       .first()
       .click();
     await continua.click();
@@ -350,7 +411,10 @@ test.describe('Assistente del sito', () => {
 
     // Una domanda che sembra urgente porta al telefono, non a una valutazione clinica.
     await page.fill('[data-assistente-input]', 'il mio cane sanguina');
-    await expect(page.getByText(/chiama, il telefono risponde a qualsiasi ora/i)).toBeVisible();
+    // Il testo è cambiato a ottobre («via "il telefono risponde 24 ore su 24"»).
+    // Quello che la prova deve garantire è invariato: una domanda che sembra
+    // urgente porta a telefonare, non a una valutazione clinica scritta.
+    await expect(pannello.getByText(/non aspettare e non cercare qui/i)).toBeVisible();
 
     await page.keyboard.press('Escape');
     await expect(pannello).toBeHidden();

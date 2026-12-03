@@ -156,7 +156,7 @@ const attiva = (href: string) => percorsoAttuale === href || percorsoAttuale.sta
       </ul>
     </nav>
 
-    <div class="flex items-center gap-2">
+    <div class="flex min-w-0 items-center gap-2">
       <div>
         <Bottone
           href={telHref}
@@ -165,9 +165,10 @@ const attiva = (href: string) => percorsoAttuale === href || percorsoAttuale.sta
           icona="telefono"
           evento="click_chiama"
           eventoPosizione="header"
+          class="urgenza-testata"
           aria-label={`È un'urgenza: chiama ${clinica.contatti.telefono.visualizzato}`}
         >
-          È un'urgenza
+          <span class="etichetta-urgenza">È un'urgenza</span>
         </Bottone>
       </div>
       <div class="hidden sm:block">
@@ -292,6 +293,34 @@ const attiva = (href: string) => percorsoAttuale === href || percorsoAttuale.sta
     right: 0;
     top: 100%;
     z-index: 40;
+  }
+  /*
+   * Sotto i 380px la riga della testata non ci sta: logo, pulsante d'urgenza e
+   * pulsante del menu sommavano più della larghezza dello schermo, e il menu
+   * finiva fuori dalla zona visibile — irraggiungibile, perché la pagina non
+   * scorre in orizzontale. Toccare dove sembrava essere faceva partire una
+   * telefonata alla clinica.
+   *
+   * Qui l'etichetta sparisce e resta l'icona del telefono: il pulsante continua
+   * a chiamare e mantiene la sua area di tocco, ma lascia spazio al menu.
+   * `aria-label` porta già il testo completo, quindi chi non vede lo schermo
+   * sente «È un'urgenza: chiama 081 7763859» come prima.
+   */
+  @media (max-width: 379px) {
+    .urgenza-testata .etichetta-urgenza {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+    .urgenza-testata {
+      padding-inline: 0.625rem;
+    }
   }
 </style>
 
