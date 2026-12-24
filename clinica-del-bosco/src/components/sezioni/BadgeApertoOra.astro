@@ -1,11 +1,20 @@
 ---
 /**
- * Badge "Aperto ora". Il contenuto statico dice sempre che il pronto soccorso è attivo h24
- * (fallback senza JS). Con JS viene arricchito con l'ora locale di Portici e, se gli orari
- * ambulatoriali sono confermati, con lo stato dell'ambulatorio. Non mostra MAI "chiuso" per il PS.
+ * Badge "Aperto ora". Il contenuto statico dice che il pronto soccorso è attivo
+ * h24 (fallback senza JS). Con JS viene arricchito con l'ora locale di Portici
+ * e, se gli orari ambulatoriali sono confermati, con lo stato dell'ambulatorio.
+ * In condizioni normali non mostra MAI "chiuso" per il pronto soccorso.
+ *
+ * L'eccezione è l'avviso temporaneo (clinica.json → orari.avvisoTemporaneo):
+ * nei giorni in cui il servizio notturno è sospeso, un badge che dice «aperto»
+ * alle 23 è il modo peggiore in cui questo sito possa sbagliare. Finché
+ * l'avviso è in corso il badge mostra l'orario ridotto e dice "chiuso" quando
+ * è chiuso.
  */
 import Icona from '@ui/Icona.astro';
-import { clinica } from '@lib/clinica';
+import { clinica, avvisoInCorso } from '@lib/clinica';
+
+const avviso = avvisoInCorso();
 
 interface Props {
   variante?: 'pillola' | 'estesa';
@@ -17,6 +26,13 @@ const orari = JSON.stringify({
   ambulatorioConfermato: clinica.orari.ambulatorio.confermato,
   settimana: clinica.orari.ambulatorio.settimana,
 });
+const eccezione = avviso
+  ? JSON.stringify({
+      al: avviso.al,
+      apertura: avviso.aperturaRidotta,
+      orario: avviso.orarioRidotto,
+    })
+  : '';
 ---
 
 <div
@@ -29,15 +45,22 @@ const orari = JSON.stringify({
     classe,
   ]}
   data-orari={orari}
+  data-eccezione={eccezione || undefined}
   role="status"
   aria-live="polite"
 >
-  <span class="relative flex size-2.5" aria-hidden="true">
-    <span class="absolute inline-flex size-full animate-ping rounded-full bg-current opacity-60 motion-reduce:hidden"></span>
-    <span class="relative inline-flex size-2.5 rounded-full bg-current"></span>
-  </span>
+  {!avviso && (
+    <span class="relative flex size-2.5" aria-hidden="true">
+      <span class="absolute inline-flex size-full animate-ping rounded-full bg-current opacity-60 motion-reduce:hidden" />
+      <span class="relative inline-flex size-2.5 rounded-full bg-current" />
+    </span>
+  )}
   <Icona nome="orologio" class="size-4 shrink-0" />
-  <span class="badge-aperto__testo">Aperto ora · pronto soccorso 24/7</span>
+  <span class="badge-aperto__testo">
+    {avviso
+      ? `Dal 24 al 27 dicembre: ${avviso.orarioRidotto}`
+      : 'Aperto ora · pronto soccorso 24/7'}
+  </span>
 </div>
 
 <script>
@@ -50,6 +73,33 @@ const orari = JSON.stringify({
       try {
         const input = JSON.parse(el.dataset['orari'] ?? '{}') as OrariInput;
         const stato = statoOrari(input);
+
+        // Giorni di servizio ridotto: qui il badge non può dire «aperto» per
+        // inerzia. Dice l'orario vero e, se siamo fuori, lo dice chiaramente.
+        const grezza = el.dataset['eccezione'];
+        if (grezza) {
+          const ecc = JSON.parse(grezza) as {
+            al: string;
+            apertura: [string, string];
+            orario: string;
+          };
+          const adesso = new Date();
+          const fmt = (opzioni: Intl.DateTimeFormatOptions) =>
+            new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome', ...opzioni }).format(
+              adesso,
+            );
+          const oggi = fmt({ year: 'numeric', month: '2-digit', day: '2-digit' });
+          if (oggi <= ecc.al) {
+            const ora = fmt({ hour: '2-digit', minute: '2-digit', hour12: false });
+            const dentro = ora >= ecc.apertura[0] && ora < ecc.apertura[1];
+            testo.textContent = dentro
+              ? `Aperto ora · sono le ${ora} · oggi fino alle ${ecc.apertura[1].replace(':', '.')}`
+              : `Chiuso ora · sono le ${ora} · in questi giorni ${ecc.orario}`;
+            el.classList.toggle('badge-aperto--chiuso', !dentro);
+            return;
+          }
+        }
+
         let frase = `Aperto ora · sono le ${stato.oraLocale}`;
         if (stato.ambulatorio === 'aperto') {
           frase += ` · ambulatorio ${stato.dettaglioAmbulatorio ?? 'aperto'}`;

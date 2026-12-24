@@ -86,6 +86,16 @@
         "sabato": [],
         "domenica": []
       }
+    },
+    "avvisoTemporaneo": {
+      "_nota": "Avviso eccezionale mostrato in cima a ogni pagina mentre la data di oggi cade fra dal e al (estremi compresi, fuso Europe/Rome). Fuori da quella finestra sparisce da solo e il sito torna a dichiarare il pronto soccorso attivo 24 ore su 24: nessuno deve ricordarsi di toglierlo. Finché è attivo corregge anche il badge «Aperto ora», il titolo della pagina delle urgenze, le rassicurazioni, l'assistente e llms.txt, che altrimenti continuerebbero ad affermare un servizio notturno che non c'è.",
+      "attivo": true,
+      "dal": "2026-12-24",
+      "al": "2026-12-27",
+      "titolo": "Dal 24 al 27 dicembre: solo urgenze, 9.00–19.30",
+      "testo": "Il pronto soccorso notturno non è attivo.",
+      "orarioRidotto": "9.00–19.30",
+      "aperturaRidotta": ["09:00", "19:30"]
     }
   },
   "direttoreSanitario": {

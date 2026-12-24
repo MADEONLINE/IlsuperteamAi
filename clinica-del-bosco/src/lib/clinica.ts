@@ -88,6 +88,27 @@ const schemaClinica = z.object({
       aiutoAllArrivo: z.boolean().nullable().default(null),
       proprietarioAccanto: z.boolean().nullable().default(null),
     }),
+    /**
+     * Avviso eccezionale a tempo. Il sito dichiara in sette punti un pronto
+     * soccorso attivo 24 ore su 24: quando per qualche giorno non lo è, quelle
+     * frasi diventano false proprio per chi le legge di notte con un animale
+     * che sta male. Questo blocco le corregge tutte insieme e si spegne da solo
+     * passata la data, senza che nessuno debba ricordarsene.
+     */
+    avvisoTemporaneo: z
+      .object({
+        _nota: z.string().optional(),
+        attivo: z.boolean(),
+        /** Primo e ultimo giorno compresi, AAAA-MM-GG. */
+        dal: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+        al: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+        titolo: z.string(),
+        testo: z.string(),
+        orarioRidotto: z.string(),
+        /** Apertura effettiva nei giorni dell'avviso, per il badge. */
+        aperturaRidotta: z.tuple([z.string(), z.string()]),
+      })
+      .optional(),
     ambulatorio: z.object({
       confermato: z.boolean(),
       /** Etichetta mostrata al pubblico, es. "Orario appuntamenti: dal lunedì al venerdì, 9:00-19:30". */
@@ -210,5 +231,29 @@ export const sameAs = [
   clinica.social.instagram,
   clinica.social.googleBusiness,
 ].filter((u) => !daConfermare(u));
+
+/**
+ * L'avviso eccezionale è in corso oggi?
+ *
+ * La data si calcola nel fuso della clinica, non in quello di chi guarda: un
+ * visitatore a Tokyo non deve vedere l'avviso sparire con un giorno d'anticipo.
+ * Il confronto è fra stringhe AAAA-MM-GG, che per questo formato equivale al
+ * confronto fra date ed evita del tutto l'aritmetica sui fusi.
+ *
+ * `adesso` esiste per le prove: in produzione non si passa.
+ */
+export function avvisoInCorso(adesso: Date = new Date()): AvvisoTemporaneo | null {
+  const avviso = clinica.orari.avvisoTemporaneo;
+  if (!avviso?.attivo) return null;
+  const oggi = new Intl.DateTimeFormat('en-CA', {
+    timeZone: clinica.orari.fusoOrario,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(adesso);
+  return oggi >= avviso.dal && oggi <= avviso.al ? avviso : null;
+}
+
+export type AvvisoTemporaneo = NonNullable<Clinica['orari']['avvisoTemporaneo']>;
 
 export { giorniSettimana };

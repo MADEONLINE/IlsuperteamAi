@@ -1,0 +1,80 @@
+---
+/**
+ * Fascia di avviso eccezionale, in cima a ogni pagina.
+ *
+ * Serve quando per qualche giorno il servizio non è quello che il sito
+ * dichiara — per esempio il pronto soccorso notturno sospeso durante le
+ * festività. In quei giorni frasi come «aperto 24 ore su 24» diventano false
+ * proprio per chi le legge di notte con un animale che sta male: la fascia le
+ * contraddice dove la gente guarda, cioè in cima, su qualunque pagina sia
+ * atterrata (molti arrivano da una ricerca direttamente su /pronto-soccorso,
+ * senza passare dalla home).
+ *
+ * Due scelte deliberate:
+ *
+ * 1. Non si può chiudere. Chi apre il sito in ansia chiude qualunque cosa
+ *    stia fra sé e il numero di telefono, senza leggerla. Una fascia che
+ *    resta occupa pochi pixel e non chiede niente.
+ * 2. Si spegne da sola. Le date stanno in clinica.json: passato l'ultimo
+ *    giorno sparisce senza che nessuno debba ricordarsene. Il controllo è
+ *    doppio — qui a build time, e nel browser con lo script in fondo —
+ *    perché un sito statico non ricostruito continuerebbe a servire l'HTML
+ *    di ieri.
+ */
+import Icona from '@ui/Icona.astro';
+import { avvisoInCorso, telHref, clinica } from '@lib/clinica';
+
+const avviso = avvisoInCorso();
+---
+
+{avviso && (
+  <aside
+    class="avviso-temporaneo bg-urgenza text-urgenza-testo print:hidden"
+    data-avviso-fino={avviso.al}
+    aria-label="Avviso sugli orari"
+  >
+    <div class="contenitore flex flex-wrap items-center justify-center gap-x-3 gap-y-1 py-2 text-center text-sm font-semibold">
+      <span class="inline-flex items-center gap-2">
+        <Icona nome="orologio" class="size-4 shrink-0" />
+        {avviso.titolo}
+      </span>
+      <span class="font-normal">{avviso.testo}</span>
+      <a
+        href={telHref}
+        data-evento="click_chiama"
+        data-evento-posizione="avviso-temporaneo"
+        class="font-bold text-urgenza-testo underline underline-offset-2"
+      >
+        Per un'emergenza chiama {clinica.contatti.telefono.visualizzato}
+      </a>
+    </div>
+  </aside>
+)}
+
+<script>
+  /*
+   * Rete di sicurezza. La fascia entra nell'HTML al momento della
+   * pubblicazione: se nessuno ricostruisce il sito dopo l'ultimo giorno,
+   * continuerebbe a essere servita. Qui la togliamo nel browser appena la
+   * data è passata, confrontando il giorno di oggi a Portici con quello
+   * scritto nell'attributo — stesso formato AAAA-MM-GG, quindi il confronto
+   * fra stringhe basta e non serve aritmetica sui fusi.
+   *
+   * Se la fascia non c'è, questo non fa niente.
+   */
+  function ripuliAvvisiScaduti() {
+    const oggi = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Europe/Rome',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).format(new Date());
+    document.querySelectorAll<HTMLElement>('.avviso-temporaneo').forEach((avviso) => {
+      const fino = avviso.dataset['avvisoFino'];
+      if (fino && oggi > fino) avviso.remove();
+    });
+  }
+
+  ripuliAvvisiScaduti();
+  document.addEventListener('astro:after-swap', ripuliAvvisiScaduti);
+</script>

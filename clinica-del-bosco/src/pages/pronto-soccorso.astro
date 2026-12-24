@@ -21,15 +21,24 @@ import {
   indicazioniHref,
   indirizzoRiga,
   telHref,
+  avvisoInCorso,
 } from '@lib/clinica';
 import { faqPage, medicalWebPage } from '@lib/schema';
 
 const servizio = await getEntry('servizi', 'pronto-soccorso-h24');
 if (!servizio) throw new Error('Contenuto servizi/pronto-soccorso-h24 mancante');
 
-const titolo = 'Pronto soccorso veterinario 24h, Portici';
-const descrizione =
-  'Pronto soccorso veterinario a Portici aperto 24 ore su 24, festivi inclusi. Chiama mentre arrivi: 081 7763859.';
+// Giorni di servizio ridotto: la pagina non può continuare a dichiarare un
+// servizio notturno che non c'è. Il titolo resta quello che la gente cerca,
+// la promessa invece dice il vero.
+const avvisoPs = avvisoInCorso();
+
+const titolo = avvisoPs
+  ? 'Pronto soccorso veterinario, Portici'
+  : 'Pronto soccorso veterinario 24h, Portici';
+const descrizione = avvisoPs
+  ? `Pronto soccorso veterinario a Portici. ${avvisoPs.titolo}: ${avvisoPs.testo} Chiama mentre arrivi: ${clinica.contatti.telefono.visualizzato}.`
+  : 'Pronto soccorso veterinario a Portici aperto 24 ore su 24, festivi inclusi. Chiama mentre arrivi: 081 7763859.';
 
 const istruzioni = [
   {
@@ -159,8 +168,10 @@ const faqJson = servizio.data.faq;
             la piega, su una pagina dove quel pulsante è l'unica cosa che conta.
           -->
           <h1 id="ps-titolo" class="text-4xl text-testo-inverso sm:text-5xl">
-            Pronto soccorso veterinario a Portici,{' '}
-            <em class="not-italic text-accento-inverso">aperto 24 ore su 24.</em>
+            Pronto soccorso veterinario a Portici.{' '}
+            <em class="not-italic text-accento-inverso">
+              {avvisoPs ? `${avvisoPs.titolo}.` : 'Aperto 24 ore su 24.'}
+            </em>
           </h1>
           <!--
             Un gradino di testo in meno sotto i 640px: su uno schermo alto 568
@@ -295,7 +306,7 @@ const faqJson = servizio.data.faq;
                 e animali esotici
               </li>
             </ul>
-            <Rassicurazioni inverso voci={['h24']} class="mt-5" />
+            {!avvisoPs && <Rassicurazioni inverso voci={['h24']} class="mt-5" />}
           </div>
         </div>
       </div>
