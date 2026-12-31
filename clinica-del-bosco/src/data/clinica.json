@@ -88,14 +88,15 @@
       }
     },
     "avvisoTemporaneo": {
-      "_nota": "Avviso eccezionale mostrato in cima a ogni pagina mentre la data di oggi cade fra dal e al (estremi compresi, fuso Europe/Rome). Fuori da quella finestra sparisce da solo e il sito torna a dichiarare il pronto soccorso attivo 24 ore su 24: nessuno deve ricordarsi di toglierlo. Finché è attivo corregge anche il badge «Aperto ora», il titolo e la descrizione della pagina delle urgenze, le rassicurazioni, gli orari nel piè di pagina e in contatti, i dati strutturati per Google, l'assistente e llms.txt, che altrimenti continuerebbero ad affermare un servizio che non c'è. Due forme: chiusa: true quando la clinica è chiusa e non esiste nessuna ora in cui si entra; oppure orarioRidotto + aperturaRidotta quando si lavora a orario ridotto, e allora aperturaRidotta deve essere l'orario vero, perché il badge ci si appoggia per dire «chiuso ora». testo può restare vuoto: per una chiusura la frase di riapertura viene calcolata da al.",
+      "_nota": "Avviso eccezionale mostrato in cima a ogni pagina mentre la data di oggi cade fra dal e al (estremi compresi, fuso Europe/Rome). Fuori da quella finestra sparisce da solo e il sito torna a dichiarare il pronto soccorso attivo 24 ore su 24: nessuno deve ricordarsi di toglierlo. Finché è attivo corregge anche il badge «Aperto ora», il titolo e la descrizione della pagina delle urgenze, le rassicurazioni, gli orari nel piè di pagina e in contatti, i dati strutturati per Google, l'assistente e llms.txt, che altrimenti continuerebbero ad affermare un servizio che non c'è. Due forme: chiusa: true quando la clinica è chiusa e non esiste nessuna ora in cui si entra; oppure orarioRidotto + aperturaRidotta quando si lavora a orario ridotto, e allora aperturaRidotta deve essere l'orario vero, perché il badge ci si appoggia per dire «chiuso ora». testo può restare vuoto: per una chiusura la frase di riapertura viene calcolata da al. notaTelefono dice cosa succede davvero a chi chiama in quei giorni: va scritto solo ciò che la clinica conferma, perché è la frase su cui si appoggia chi ha un'emergenza. Se un giorno il numero non risponde affatto, va svuotato e l'invito a chiamare sparisce dalla fascia.",
       "attivo": true,
       "dal": "2026-12-31",
-      "al": "2027-01-04",
-      "periodo": "Dal 31 dicembre al 4 gennaio",
+      "al": "2027-01-03",
+      "periodo": "Dal 31 dicembre al 3 gennaio",
       "chiusa": true,
-      "titolo": "Dal 31 dicembre al 4 gennaio la clinica è chiusa",
-      "testo": ""
+      "titolo": "Dal 31 dicembre al 3 gennaio la clinica è chiusa",
+      "testo": "",
+      "notaTelefono": "risponde un messaggio che ti dice dove andare"
     }
   },
   "direttoreSanitario": {

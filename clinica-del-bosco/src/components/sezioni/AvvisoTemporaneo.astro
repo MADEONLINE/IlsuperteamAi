@@ -40,14 +40,20 @@ const seconda = avviso ? testoAvviso(avviso) : '';
         {avviso.titolo}
       </span>
       {seconda && <span class="font-normal">{seconda}</span>}
-      <a
-        href={telHref}
-        data-evento="click_chiama"
-        data-evento-posizione="avviso-temporaneo"
-        class="font-bold text-urgenza-testo underline underline-offset-2"
-      >
-        Per un'emergenza chiama {clinica.contatti.telefono.visualizzato}
-      </a>
+      {avviso.notaTelefono && (
+        <span class="font-normal">
+          Per un'emergenza chiama{' '}
+          <a
+            href={telHref}
+            data-evento="click_chiama"
+            data-evento-posizione="avviso-temporaneo"
+            class="font-bold text-urgenza-testo underline underline-offset-2"
+          >
+            {clinica.contatti.telefono.visualizzato}
+          </a>
+          : {avviso.notaTelefono}
+        </span>
+      )}
     </div>
   </aside>
 )}

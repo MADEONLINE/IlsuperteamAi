@@ -114,6 +114,14 @@ const schemaClinica = z.object({
         titolo: z.string(),
         /** Seconda riga. Se manca, per una chiusura viene calcolata la riapertura. */
         testo: z.string().optional(),
+        /**
+         * Cosa succede a chi chiama durante l'avviso, se la clinica lo ha
+         * confermato: «risponde un messaggio che ti dice dove andare».
+         * Vuoto o assente = nella fascia non compare nessun invito a chiamare,
+         * perché mandare qualcuno a un numero muto durante un'emergenza è
+         * peggio che non scrivere niente.
+         */
+        notaTelefono: z.string().optional(),
         orarioRidotto: z.string().optional(),
         /** Apertura effettiva nei giorni dell'avviso, per il badge. */
         aperturaRidotta: z.tuple([z.string(), z.string()]).optional(),
