@@ -13,6 +13,7 @@ import {
   sameAs,
   urlAssoluto,
   avvisoInCorso,
+  conAvviso,
 } from '@lib/clinica';
 import { openingHoursSpecification } from '@lib/orari';
 import type { Briciola } from '@lib/seo';
@@ -240,7 +241,7 @@ export function faqPage(voci: Array<{ domanda: string; risposta: string }>): Jso
     mainEntity: voci.map((v) => ({
       '@type': 'Question',
       name: v.domanda,
-      acceptedAnswer: { '@type': 'Answer', text: v.risposta },
+      acceptedAnswer: { '@type': 'Answer', text: conAvviso(v.risposta) },
     })),
   };
 }

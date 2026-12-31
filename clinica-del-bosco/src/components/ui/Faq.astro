@@ -4,6 +4,8 @@
  * e Google leggono il testo così com'è). Con JS, su mobile, le risposte diventano espandibili
  * ma restano nel DOM. Il JSON-LD FAQPage viene emesso dalla pagina con le stesse coppie.
  */
+import { avvisoInCorso, testoAvviso } from '@lib/clinica';
+
 interface Props {
   voci: Array<{ domanda: string; risposta: string }>;
   titolo?: string;
@@ -12,6 +14,9 @@ interface Props {
 }
 const { voci, titolo = 'Domande frequenti', livello = 'h2', class: classe = '' } = Astro.props;
 const Titolo = livello;
+// Sotto una fascia che dice «chiuso», una risposta che dice «24 ore su 24»
+// lascia al lettore il lavoro di capire quale delle due vale oggi.
+const avviso = avvisoInCorso();
 ---
 
 <section
@@ -21,6 +26,14 @@ const Titolo = livello;
   <Titolo id={`faq-${titolo.replace(/\W+/g, '-').toLowerCase()}`} class="text-2xl md:text-3xl">
     {titolo}
   </Titolo>
+  {avviso && (
+    <p
+      class="mt-4 rounded-lg bg-urgenza-tenue px-4 py-3 text-sm font-semibold text-urgenza-testo-su-chiaro"
+      data-avviso-fino={avviso.al}
+    >
+      {avviso.titolo}. {testoAvviso(avviso)} Le risposte qui sotto descrivono il servizio ordinario.
+    </p>
+  )}
   <div class="mt-6 divide-y divide-bordo border-y border-bordo">
     {voci.map((v) => (
       <details class="faq-voce group py-1" open>

@@ -2,9 +2,17 @@ import { hrefServizio } from '@lib/servizi';
 /** /llms-full.txt — contenuti principali concatenati (Markdown grezzo dei file sorgente + FAQ). */
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { clinica, indirizzoRiga, urlAssoluto } from '@lib/clinica';
+import {
+  clinica,
+  indirizzoRiga,
+  urlAssoluto,
+  avvisoInCorso,
+  conAvviso,
+  testoAvviso,
+} from '@lib/clinica';
 
 export const GET: APIRoute = async () => {
+  const avviso = avvisoInCorso();
   const servizi = (await getCollection('servizi')).sort((a, b) => a.data.ordine - b.data.ordine);
   const articoli = await getCollection('articoli');
   const faq = await getCollection('faq');
@@ -23,13 +31,17 @@ export const GET: APIRoute = async () => {
       '',
       (corpo ?? '').trim(),
       ...(faqs.length
-        ? ['', '## Domande frequenti', ...faqs.flatMap((f) => [`### ${f.domanda}`, f.risposta, ''])]
+        ? [
+            '',
+            '## Domande frequenti',
+            ...faqs.flatMap((f) => [`### ${f.domanda}`, conAvviso(f.risposta), '']),
+          ]
         : []),
     ].join('\n');
 
   const testo = [
     `# ${clinica.nome} — contenuti completi`,
-    `Sede: ${indirizzoRiga}. Telefono h24: ${clinica.contatti.telefono.visualizzato}. ${clinica.orari.prontoSoccorso.etichetta}.`,
+    `Sede: ${indirizzoRiga}. Telefono: ${clinica.contatti.telefono.visualizzato}. ${avviso ? `${avviso.titolo}. ${testoAvviso(avviso)} Negli altri giorni, ${clinica.orari.prontoSoccorso.etichetta.toLowerCase()}` : clinica.orari.prontoSoccorso.etichetta}.`,
     ...servizi.map((s) =>
       blocco(s.data.titolo, urlAssoluto(hrefServizio(s.id)), s.data.risposta, s.body, s.data.faq),
     ),

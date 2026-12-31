@@ -10,7 +10,7 @@ import { hrefServizio } from '@lib/servizi';
  */
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { clinica, indirizzoRiga, avvisoInCorso, testoAvviso } from '@lib/clinica';
+import { clinica, indirizzoRiga, avvisoInCorso, testoAvviso, conAvviso } from '@lib/clinica';
 
 /** Testo pulito dal Markdown, ridotto a un estratto leggibile. */
 function estratto(markdown: string, caratteri = 260): string {
@@ -70,7 +70,7 @@ export const GET: APIRoute = async () => {
     voci.push({
       t: f.data.domanda,
       u: f.data.paginaCorrelata ?? `/domande-frequenti#${f.id}`,
-      e: estratto(f.body ?? ''),
+      e: conAvviso(estratto(f.body ?? '')),
       k: [...(SINONIMI[f.data.categoria] ?? []), f.data.categoria],
       c: 'Domanda frequente',
     });

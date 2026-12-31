@@ -286,6 +286,23 @@ export function giornoDopo(iso: string): string {
   }).format(d);
 }
 
+/**
+ * Frasi che promettono servizio continuo. Durante un avviso vanno premesse
+ * dall'avviso stesso, altrimenti si contraddicono: su Google e nell'assistente
+ * la risposta viene letta da sola, staccata dalla fascia in cima alla pagina.
+ * È un controllo sul testo e non un elenco di file, così una risposta scritta
+ * domani è coperta senza che nessuno debba ricordarsi di segnarla.
+ */
+const PROMETTE_CONTINUITA =
+  /24 ore su 24|h24|24\/7|anche di notte|festivi compresi|festivi inclusi|sempre aperto/i;
+
+/** Premette l'avviso in corso a una risposta che promette servizio continuo. */
+export function conAvviso(risposta: string, adesso: Date = new Date()): string {
+  const avviso = avvisoInCorso(adesso);
+  if (!avviso || !PROMETTE_CONTINUITA.test(risposta)) return risposta;
+  return `${avviso.titolo}. ${testoAvviso(avviso)} Negli altri giorni: ${risposta}`;
+}
+
 /** La seconda riga dell'avviso: quella scritta nei dati o, per una chiusura, la riapertura. */
 export function testoAvviso(avviso: AvvisoTemporaneo): string {
   if (avviso.testo) return avviso.testo;
