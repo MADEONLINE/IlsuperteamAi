@@ -7,6 +7,7 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import {
   avvisoInCorso,
+  testoAvviso,
   clinica,
   daConfermare,
   emailPrincipale,
@@ -26,7 +27,7 @@ export const GET: APIRoute = async () => {
     `- Sede: ${indirizzoRiga}, Italia`,
     `- Telefono unico (urgenze e prenotazioni): ${clinica.contatti.telefono.visualizzato} (${clinica.contatti.telefono.e164})`,
     `- Email: ${emailPrincipale}`,
-    `- Pronto soccorso: ${avviso ? `${avviso.titolo}. ${avviso.testo} Fuori da questi giorni, ${clinica.orari.prontoSoccorso.etichetta.toLowerCase()}` : clinica.orari.prontoSoccorso.etichetta}, con personale in struttura`,
+    `- Pronto soccorso: ${avviso ? `${avviso.titolo}. ${testoAvviso(avviso)} Fuori da questi giorni, ${clinica.orari.prontoSoccorso.etichetta.toLowerCase()}` : clinica.orari.prontoSoccorso.etichetta}, con personale in struttura`,
     `- ${clinica.orari.ambulatorio.etichetta} (${urlAssoluto('/prenota')})`,
     `- Specie: cani, gatti, conigli, piccoli mammiferi, rettili, uccelli`,
     `- Ragione sociale: ${clinica.ragioneSociale}, P. IVA ${clinica.partitaIva}`,

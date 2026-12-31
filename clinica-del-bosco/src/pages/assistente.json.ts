@@ -10,7 +10,7 @@ import { hrefServizio } from '@lib/servizi';
  */
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { clinica, indirizzoRiga, avvisoInCorso } from '@lib/clinica';
+import { clinica, indirizzoRiga, avvisoInCorso, testoAvviso } from '@lib/clinica';
 
 /** Testo pulito dal Markdown, ridotto a un estratto leggibile. */
 function estratto(markdown: string, caratteri = 260): string {
@@ -94,7 +94,7 @@ export const GET: APIRoute = async () => {
       avviso ? 'Pronto soccorso' : 'Pronto soccorso 24 ore su 24',
       '/pronto-soccorso',
       avviso
-        ? `${avviso.titolo}. ${avviso.testo} Fuori da questi giorni il pronto soccorso è attivo 24 ore su 24. Si arriva direttamente, senza appuntamento.`
+        ? `${avviso.titolo}. ${testoAvviso(avviso)} Fuori da questi giorni il pronto soccorso è attivo 24 ore su 24 e si arriva direttamente, senza appuntamento.`
         : `${clinica.orari.prontoSoccorso.etichetta}. Si arriva direttamente, senza appuntamento.`,
       SINONIMI['urgenze'] ?? [],
     ],

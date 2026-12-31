@@ -12,7 +12,7 @@
  * è chiuso.
  */
 import Icona from '@ui/Icona.astro';
-import { clinica, avvisoInCorso } from '@lib/clinica';
+import { clinica, avvisoInCorso, testoAvviso } from '@lib/clinica';
 
 const avviso = avvisoInCorso();
 
@@ -29,6 +29,8 @@ const orari = JSON.stringify({
 const eccezione = avviso
   ? JSON.stringify({
       al: avviso.al,
+      chiusa: avviso.chiusa === true,
+      riapertura: testoAvviso(avviso),
       apertura: avviso.aperturaRidotta,
       orario: avviso.orarioRidotto,
     })
@@ -57,9 +59,27 @@ const eccezione = avviso
   )}
   <Icona nome="orologio" class="size-4 shrink-0" />
   <span class="badge-aperto__testo">
-    {avviso ? `${avviso.periodo}: ${avviso.orarioRidotto}` : 'Aperto ora · pronto soccorso 24/7'}
+    {avviso
+      ? avviso.chiusa
+        ? `${avviso.periodo}: chiuso`
+        : `${avviso.periodo}: ${avviso.orarioRidotto}`
+      : 'Aperto ora · pronto soccorso 24/7'}
   </span>
 </div>
+
+<style>
+  /*
+   * Un badge che dice «Chiuso ora» restando nei colori del verde «aperto»
+   * manda due segnali opposti, e vince quello del colore: chi guarda di
+   * sfuggita vede verde e pensa che sia aperto. Qui il colore segue il testo.
+   * Fuori da `!important` non si passa: le classi di utilità sul badge sono
+   * più specifiche e vincerebbero.
+   */
+  .badge-aperto--chiuso {
+    background-color: var(--urgenza-tenue) !important;
+    color: var(--urgenza-testo-su-chiaro) !important;
+  }
+</style>
 
 <script>
   import { statoOrari, type OrariInput } from '@lib/orari';
@@ -78,8 +98,10 @@ const eccezione = avviso
         if (grezza) {
           const ecc = JSON.parse(grezza) as {
             al: string;
-            apertura: [string, string];
-            orario: string;
+            chiusa: boolean;
+            riapertura: string;
+            apertura?: [string, string];
+            orario?: string;
           };
           const adesso = new Date();
           const fmt = (opzioni: Intl.DateTimeFormatOptions) =>
@@ -88,6 +110,14 @@ const eccezione = avviso
             );
           const oggi = fmt({ year: 'numeric', month: '2-digit', day: '2-digit' });
           if (oggi <= ecc.al) {
+            // Clinica chiusa: non c'è ora del giorno che cambi la risposta, e
+            // soprattutto non c'è nessun ramo da cui possa uscire «aperto».
+            if (ecc.chiusa || !ecc.apertura || !ecc.orario) {
+              const coda = ecc.riapertura.replace(/\.$/, '').toLowerCase();
+              testo.textContent = coda ? `Chiuso ora · ${coda}` : 'Chiuso ora';
+              el.classList.add('badge-aperto--chiuso');
+              return;
+            }
             const ora = fmt({ hour: '2-digit', minute: '2-digit', hour12: false });
             const dentro = ora >= ecc.apertura[0] && ora < ecc.apertura[1];
             testo.textContent = dentro

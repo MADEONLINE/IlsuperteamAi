@@ -12,11 +12,37 @@ import {
   indicazioniHref,
   sameAs,
   urlAssoluto,
+  avvisoInCorso,
 } from '@lib/clinica';
 import { openingHoursSpecification } from '@lib/orari';
 import type { Briciola } from '@lib/seo';
 
 export type JsonLd = Record<string, unknown> & { '@context'?: string; '@type': string | string[] };
+
+/**
+ * Chiusura eccezionale per Google. Senza questo, i dati strutturati
+ * continuano a dichiarare «aperto 24 ore su 24» e la scheda nei risultati di
+ * ricerca lo ripete proprio nei giorni in cui non è vero — che è il posto
+ * peggiore, perché molti leggono solo quello e non aprono il sito.
+ *
+ * In schema.org una chiusura si esprime come fascia con opens uguale a
+ * closes, limitata alle date: è il modo documentato, non un espediente.
+ */
+function chiusuraEccezionale(): Record<string, unknown> {
+  const avviso = avvisoInCorso();
+  if (!avviso?.chiusa) return {};
+  return {
+    specialOpeningHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        opens: '00:00',
+        closes: '00:00',
+        validFrom: avviso.dal,
+        validThrough: avviso.al,
+      },
+    ],
+  };
+}
 
 const ID_ORGANIZZAZIONE = `${clinica.dominio.canonico}/#organizzazione`;
 const ID_PRONTO_SOCCORSO = `${clinica.dominio.canonico}/pronto-soccorso#servizio`;
@@ -79,6 +105,7 @@ export function veterinaryCare(estensioni: Record<string, unknown> = {}): JsonLd
     settimana: clinica.orari.ambulatorio.settimana,
   });
   if (orariAmbulatorio.length > 0) base['openingHoursSpecification'] = orariAmbulatorio;
+  Object.assign(base, chiusuraEccezionale());
   if (!daConfermare(clinica.annoFondazione)) base['foundingDate'] = clinica.annoFondazione;
   return base;
 }
@@ -192,6 +219,7 @@ export function emergencyService(): JsonLd {
         closes: '23:59',
       },
     ],
+    ...chiusuraEccezionale(),
     parentOrganization: { '@id': ID_ORGANIZZAZIONE },
     areaServed: clinica.areaServita.map((z) => ({ '@type': 'City', name: z.nome })),
     availableService: [

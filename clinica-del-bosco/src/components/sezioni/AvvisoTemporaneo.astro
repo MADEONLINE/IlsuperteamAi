@@ -22,9 +22,10 @@
  *    di ieri.
  */
 import Icona from '@ui/Icona.astro';
-import { avvisoInCorso, telHref, clinica } from '@lib/clinica';
+import { avvisoInCorso, telHref, testoAvviso, clinica } from '@lib/clinica';
 
 const avviso = avvisoInCorso();
+const seconda = avviso ? testoAvviso(avviso) : '';
 ---
 
 {avviso && (
@@ -38,7 +39,7 @@ const avviso = avvisoInCorso();
         <Icona nome="orologio" class="size-4 shrink-0" />
         {avviso.titolo}
       </span>
-      <span class="font-normal">{avviso.testo}</span>
+      {seconda && <span class="font-normal">{seconda}</span>}
       <a
         href={telHref}
         data-evento="click_chiama"
@@ -60,7 +61,11 @@ const avviso = avvisoInCorso();
    * scritto nell'attributo — stesso formato AAAA-MM-GG, quindi il confronto
    * fra stringhe basta e non serve aritmetica sui fusi.
    *
-   * Se la fascia non c'è, questo non fa niente.
+   * Vale per qualunque elemento con data-avviso-fino, non solo per la
+   * fascia: anche le righe degli orari nel piè di pagina e in contatti si
+   * tolgono da sole, così il sito non resta a dichiarare una chiusura finita.
+   *
+   * Se non c'è niente di scaduto, questo non fa niente.
    */
   function ripuliAvvisiScaduti() {
     const oggi = new Intl.DateTimeFormat('en-CA', {
@@ -69,7 +74,7 @@ const avviso = avvisoInCorso();
       month: '2-digit',
       day: '2-digit',
     }).format(new Date());
-    document.querySelectorAll<HTMLElement>('.avviso-temporaneo').forEach((avviso) => {
+    document.querySelectorAll<HTMLElement>('[data-avviso-fino]').forEach((avviso) => {
       const fino = avviso.dataset['avvisoFino'];
       if (fino && oggi > fino) avviso.remove();
     });

@@ -7,15 +7,21 @@ import Icona from '@ui/Icona.astro';
 import Logo from '@ui/Logo.astro';
 import Dato from '@ui/Dato.astro';
 import {
+  avvisoInCorso,
   clinica,
   direttoreSanitarioRiga,
   emailPrincipale,
   indicazioniHref,
   indirizzoRiga,
   telHref,
+  testoAvviso,
 } from '@lib/clinica';
 
 const anno = new Date().getFullYear();
+// Finché l'avviso è in corso, gli orari qui sotto non sono quelli di oggi:
+// vanno introdotti, non cancellati, perché restano veri per tutti gli altri
+// giorni. La riga si toglie da sola passata la data (data-avviso-fino).
+const avviso = avvisoInCorso();
 const colonne = [
   {
     titolo: 'Per i proprietari',
@@ -86,6 +92,11 @@ const colonne = [
         <h2 class="mb-2 font-sans text-sm font-bold uppercase tracking-wider text-testo-secondario">
           Orari
         </h2>
+        {avviso && (
+          <p class="mt-1 text-sm font-semibold" data-avviso-fino={avviso.al}>
+            {avviso.titolo}. {testoAvviso(avviso)} Negli altri giorni:
+          </p>
+        )}
         <p class="mt-1 text-sm">{clinica.orari.ambulatorio.etichetta}</p>
         <p class="mt-1 text-sm text-testo-secondario">{clinica.orari.prontoSoccorso.rigaOrari}</p>
       </div>

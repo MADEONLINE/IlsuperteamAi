@@ -22,6 +22,7 @@ import {
   indirizzoRiga,
   telHref,
   avvisoInCorso,
+  testoAvviso,
 } from '@lib/clinica';
 import { faqPage, medicalWebPage } from '@lib/schema';
 
@@ -37,7 +38,7 @@ const titolo = avvisoPs
   ? 'Pronto soccorso veterinario, Portici'
   : 'Pronto soccorso veterinario 24h, Portici';
 const descrizione = avvisoPs
-  ? `Pronto soccorso veterinario a Portici. ${avvisoPs.titolo}: ${avvisoPs.testo} Chiama mentre arrivi: ${clinica.contatti.telefono.visualizzato}.`
+  ? `Pronto soccorso veterinario a Portici. ${avvisoPs.titolo}. ${testoAvviso(avvisoPs)} Telefono: ${clinica.contatti.telefono.visualizzato}.`
   : 'Pronto soccorso veterinario a Portici aperto 24 ore su 24, festivi inclusi. Chiama mentre arrivi: 081 7763859.';
 
 const istruzioni = [

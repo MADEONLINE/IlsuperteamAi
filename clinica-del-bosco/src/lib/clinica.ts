@@ -104,11 +104,23 @@ const schemaClinica = z.object({
         al: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
         /** Il periodo come lo legge il badge, senza l'anno: «Dal 31 dicembre al 4 gennaio». */
         periodo: z.string(),
+        /**
+         * true = la clinica è chiusa, non c'è nessun orario in cui si entra.
+         * In quei giorni il badge non può mai dire «aperto», il piè di pagina
+         * non può elencare gli orari come se valessero e i dati strutturati
+         * devono dichiarare la chiusura a Google.
+         */
+        chiusa: z.boolean().optional(),
         titolo: z.string(),
-        testo: z.string(),
-        orarioRidotto: z.string(),
+        /** Seconda riga. Se manca, per una chiusura viene calcolata la riapertura. */
+        testo: z.string().optional(),
+        orarioRidotto: z.string().optional(),
         /** Apertura effettiva nei giorni dell'avviso, per il badge. */
-        aperturaRidotta: z.tuple([z.string(), z.string()]),
+        aperturaRidotta: z.tuple([z.string(), z.string()]).optional(),
+      })
+      .refine((a) => a.chiusa === true || (a.orarioRidotto && a.aperturaRidotta), {
+        message:
+          'Un avviso di servizio ridotto deve dichiarare orarioRidotto e aperturaRidotta: senza, il badge non saprebbe quando dire «chiuso ora». Per una chiusura totale usa chiusa: true.',
       })
       .optional(),
     ambulatorio: z.object({
@@ -257,5 +269,27 @@ export function avvisoInCorso(adesso: Date = new Date()): AvvisoTemporaneo | nul
 }
 
 export type AvvisoTemporaneo = NonNullable<Clinica['orari']['avvisoTemporaneo']>;
+
+/**
+ * Il primo giorno utile dopo l'avviso, scritto in italiano: «martedì 5 gennaio».
+ * Calcolato da `al`, non scritto a mano, così cambiando le date la frase di
+ * riapertura non resta indietro.
+ */
+export function giornoDopo(iso: string): string {
+  const [anno, mese, giorno] = iso.split('-').map(Number);
+  const d = new Date(Date.UTC(anno ?? 0, (mese ?? 1) - 1, (giorno ?? 1) + 1));
+  return new Intl.DateTimeFormat('it-IT', {
+    timeZone: 'UTC',
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+  }).format(d);
+}
+
+/** La seconda riga dell'avviso: quella scritta nei dati o, per una chiusura, la riapertura. */
+export function testoAvviso(avviso: AvvisoTemporaneo): string {
+  if (avviso.testo) return avviso.testo;
+  return avviso.chiusa ? `Riapriamo ${giornoDopo(avviso.al)}.` : '';
+}
 
 export { giorniSettimana };
