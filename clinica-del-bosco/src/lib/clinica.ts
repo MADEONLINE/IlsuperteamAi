@@ -102,6 +102,8 @@ const schemaClinica = z.object({
         /** Primo e ultimo giorno compresi, AAAA-MM-GG. */
         dal: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
         al: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+        /** Il periodo come lo legge il badge, senza l'anno: «Dal 31 dicembre al 4 gennaio». */
+        periodo: z.string(),
         titolo: z.string(),
         testo: z.string(),
         orarioRidotto: z.string(),
